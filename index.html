@@ -1,3 +1,8 @@
+**Коротке пояснення підходу**
+
+Очистив весь код від тестових даних. Тепер калькулятор запускається повністю порожнім — всі поля на нулі, списки закупок і витрат порожні. Користувач одразу може починати вводити свої дані. Функціонал, дизайн і логіка розрахунків повністю збережені.
+
+```html
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -8,10 +13,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
-        
-        :root {
-            --primary: #6366f1;
-        }
         
         body {
             font-family: 'Inter', system_ui, sans-serif;
@@ -31,10 +32,10 @@
             box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
         }
 
-        .number-input {
-            transition: all 0.1s ease;
+        .calc-input {
+            font-variant-numeric: tabular-nums;
         }
-
+        
         .result-row {
             transition: background-color 0.2s ease;
         }
@@ -50,14 +51,6 @@
         .section-header {
             font-size: 0.875rem;
             letter-spacing: -.025em;
-        }
-
-        .calc-input {
-            font-variant-numeric: tabular-nums;
-        }
-        
-        .subtle-shadow {
-            box-shadow: 0 10px 15px -3px rgb(15 23 42 / 0.05), 0 4px 6px -4px rgb(15 23 42 / 0.05);
         }
     </style>
 </head>
@@ -83,7 +76,7 @@
         <!-- Top Inputs -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             <!-- Total Numbers -->
-            <div class="modern-card bg-white rounded-3xl p-5 border border-slate-100 subtle-shadow">
+            <div class="modern-card bg-white rounded-3xl p-5 border border-slate-100 shadow-sm">
                 <div class="flex items-center gap-x-2 mb-3">
                     <i class="fa-solid fa-hashtag text-indigo-500 w-4"></i>
                     <label class="section-header font-semibold text-slate-700">Всього номерів</label>
@@ -91,7 +84,7 @@
                 <div class="flex items-center border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
                     <button onclick="changeValue('total-numbers', -100)" 
                             class="px-4 py-3 text-xl font-light text-slate-400 hover:text-slate-600 active:bg-slate-200 transition-colors">-</button>
-                    <input type="number" id="total-numbers" value="42069" 
+                    <input type="number" id="total-numbers" value="0" 
                            class="calc-input w-full text-center text-2xl font-semibold py-3 bg-transparent focus:outline-none border-x border-slate-200"
                            oninput="calculateAndUpdateResults()">
                     <button onclick="changeValue('total-numbers', 100)" 
@@ -100,7 +93,7 @@
             </div>
 
             <!-- Price per number -->
-            <div class="modern-card bg-white rounded-3xl p-5 border border-slate-100 subtle-shadow">
+            <div class="modern-card bg-white rounded-3xl p-5 border border-slate-100 shadow-sm">
                 <div class="flex items-center gap-x-2 mb-3">
                     <i class="fa-solid fa-dollar-sign text-emerald-500 w-4"></i>
                     <label class="section-header font-semibold text-slate-700">Ціна за номер ($)</label>
@@ -117,7 +110,7 @@
             </div>
 
             <!-- Commission per batch -->
-            <div class="modern-card bg-white rounded-3xl p-5 border border-slate-100 subtle-shadow">
+            <div class="modern-card bg-white rounded-3xl p-5 border border-slate-100 shadow-sm">
                 <div class="flex items-center gap-x-2 mb-3">
                     <i class="fa-solid fa-handshake text-amber-500 w-4"></i>
                     <label class="section-header font-semibold text-slate-700">Комісія за партію ($)</label>
@@ -134,7 +127,7 @@
             </div>
 
             <!-- Number of transactions -->
-            <div class="modern-card bg-white rounded-3xl p-5 border border-slate-100 subtle-shadow">
+            <div class="modern-card bg-white rounded-3xl p-5 border border-slate-100 shadow-sm">
                 <div class="flex items-center gap-x-2 mb-3">
                     <i class="fa-solid fa-exchange-alt text-violet-500 w-4"></i>
                     <label class="section-header font-semibold text-slate-700">К-сть транзакцій</label>
@@ -142,7 +135,7 @@
                 <div class="flex items-center border border-slate-200 rounded-2xl overflow-hidden bg-slate-50">
                     <button onclick="changeValue('num-transactions', -1)" 
                             class="px-4 py-3 text-xl font-light text-slate-400 hover:text-slate-600 active:bg-slate-200 transition-colors">-</button>
-                    <input type="number" id="num-transactions" value="11"
+                    <input type="number" id="num-transactions" value="0"
                            class="calc-input w-full text-center text-2xl font-semibold py-3 bg-transparent focus:outline-none border-x border-slate-200"
                            oninput="calculateAndUpdateResults()">
                     <button onclick="changeValue('num-transactions', 1)" 
@@ -155,7 +148,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
             
             <!-- Additional Purchases -->
-            <div class="modern-card bg-white rounded-3xl border border-slate-100 subtle-shadow overflow-hidden">
+            <div class="modern-card bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
                 <div class="px-6 pt-5 pb-4 border-b border-slate-100 flex items-center justify-between">
                     <div class="flex items-center gap-x-2">
                         <i class="fa-solid fa-shopping-cart text-red-500"></i>
@@ -177,7 +170,7 @@
             </div>
 
             <!-- Additional Expenses -->
-            <div class="modern-card bg-white rounded-3xl border border-slate-100 subtle-shadow overflow-hidden">
+            <div class="modern-card bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
                 <div class="px-6 pt-5 pb-4 border-b border-slate-100 flex items-center justify-between">
                     <div class="flex items-center gap-x-2">
                         <i class="fa-solid fa-receipt text-orange-500"></i>
@@ -201,7 +194,7 @@
 
         <!-- Batch Costs Input -->
         <div class="mb-8 max-w-md">
-            <div class="modern-card bg-white rounded-3xl p-5 border border-slate-100 subtle-shadow">
+            <div class="modern-card bg-white rounded-3xl p-5 border border-slate-100 shadow-sm">
                 <div class="flex items-center gap-x-2 mb-2">
                     <i class="fa-solid fa-boxes text-slate-500"></i>
                     <label class="section-header font-semibold text-slate-700">Витрати (партії) / Собівартість номерів ($)</label>
@@ -209,7 +202,7 @@
                 <div class="flex items-center border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 max-w-[220px]">
                     <button onclick="changeValue('batch-costs', -100)" 
                             class="px-4 py-2.5 text-lg font-light text-slate-400 hover:text-slate-600 active:bg-slate-200 transition-colors">-</button>
-                    <input type="number" id="batch-costs" value="10798.80" step="0.01"
+                    <input type="number" id="batch-costs" value="0.00" step="0.01"
                            class="calc-input w-full text-center text-xl font-semibold py-2.5 bg-transparent focus:outline-none border-x border-slate-200"
                            oninput="calculateAndUpdateResults()">
                     <button onclick="changeValue('batch-costs', 100)" 
@@ -219,7 +212,7 @@
         </div>
 
         <!-- Results Section -->
-        <div class="modern-card bg-white rounded-3xl border border-slate-100 subtle-shadow overflow-hidden">
+        <div class="modern-card bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
             <div class="px-6 pt-6 pb-4 border-b border-slate-100">
                 <h2 class="font-semibold text-xl tracking-tight flex items-center gap-x-2 text-slate-800">
                     <i class="fa-solid fa-chart-line text-indigo-500"></i>
@@ -234,7 +227,7 @@
                         <i class="fa-solid fa-globe w-4 text-slate-400"></i>
                         <span>Всього номерів</span>
                     </div>
-                    <div class="font-mono font-semibold text-slate-700 metric-value" id="result-total-numbers">42,069</div>
+                    <div class="font-mono font-semibold text-slate-700 metric-value" id="result-total-numbers">0</div>
                 </div>
 
                 <!-- Additional Purchases -->
@@ -243,10 +236,10 @@
                         <div class="flex items-center gap-x-3 text-red-600">
                             <i class="fa-solid fa-minus w-4"></i>
                             <span>Додаткові закупки</span>
-                            <span class="text-xs px-2 py-0.5 bg-red-100 text-red-600 rounded-full font-medium" id="result-purchases-count">3 позицій</span>
+                            <span class="text-xs px-2 py-0.5 bg-red-100 text-red-600 rounded-full font-medium" id="result-purchases-count">0 позицій</span>
                         </div>
                     </div>
-                    <div class="font-mono font-semibold text-red-600 metric-value" id="result-additional-purchases">-1,619</div>
+                    <div class="font-mono font-semibold text-red-600 metric-value" id="result-additional-purchases">0</div>
                 </div>
 
                 <!-- Clean Numbers -->
@@ -255,7 +248,7 @@
                         <i class="fa-solid fa-check-circle w-4"></i>
                         <span>Чистих номерів</span>
                     </div>
-                    <div class="font-mono font-bold text-emerald-700 text-lg metric-value" id="result-clean-numbers">40,450</div>
+                    <div class="font-mono font-bold text-emerald-700 text-lg metric-value" id="result-clean-numbers">0</div>
                 </div>
 
                 <!-- Revenue -->
@@ -265,8 +258,8 @@
                         <span>Сума вхід</span>
                     </div>
                     <div>
-                        <div class="font-mono font-semibold text-emerald-600 metric-value" id="result-revenue">$40,450.00</div>
-                        <div class="text-[10px] text-right text-emerald-500/70" id="result-revenue-formula">40,450 × $1.00</div>
+                        <div class="font-mono font-semibold text-emerald-600 metric-value" id="result-revenue">$0.00</div>
+                        <div class="text-[10px] text-right text-emerald-500/70" id="result-revenue-formula">0 × $1.00</div>
                     </div>
                 </div>
 
@@ -276,7 +269,7 @@
                         <i class="fa-solid fa-minus w-4"></i>
                         <span>Витрати (партії)</span>
                     </div>
-                    <div class="font-mono font-semibold text-red-600 metric-value" id="result-batch-costs">-$10,798.80</div>
+                    <div class="font-mono font-semibold text-red-600 metric-value" id="result-batch-costs">$0.00</div>
                 </div>
 
                 <!-- Transaction Commission -->
@@ -284,9 +277,9 @@
                     <div class="flex items-center gap-x-3 text-red-600">
                         <i class="fa-solid fa-minus w-4"></i>
                         <span>Комісія транзакцій</span>
-                        <span class="text-xs text-red-400" id="result-commission-formula">11 × $3.00</span>
+                        <span class="text-xs text-red-400" id="result-commission-formula">0 × $3.00</span>
                     </div>
-                    <div class="font-mono font-semibold text-red-600 metric-value" id="result-commission">-$33.00</div>
+                    <div class="font-mono font-semibold text-red-600 metric-value" id="result-commission">$0.00</div>
                 </div>
 
                 <!-- Additional Expenses -->
@@ -296,7 +289,7 @@
                         <span>Додаткові витрати</span>
                         <span class="text-xs px-2 py-0.5 bg-red-100 text-red-500 rounded-full font-medium" id="result-expenses-count">0 позицій</span>
                     </div>
-                    <div class="font-mono font-semibold text-red-600 metric-value" id="result-additional-expenses">-$0.00</div>
+                    <div class="font-mono font-semibold text-red-600 metric-value" id="result-additional-expenses">$0.00</div>
                 </div>
 
                 <!-- Total Profit -->
@@ -306,8 +299,8 @@
                         <span class="font-semibold text-amber-800">Прибуток весь</span>
                     </div>
                     <div class="text-right">
-                        <div class="font-mono font-bold text-2xl text-amber-700 metric-value" id="result-total-profit">$29,618.20</div>
-                        <div class="text-[10px] text-amber-600/70 font-medium" id="result-profit-formula">40,450 − 10,798.80 − 33 − 0</div>
+                        <div class="font-mono font-bold text-2xl text-amber-700 metric-value" id="result-total-profit">$0.00</div>
+                        <div class="text-[10px] text-amber-600/70 font-medium" id="result-profit-formula">0 − 0 − 0 − 0</div>
                     </div>
                 </div>
 
@@ -321,7 +314,7 @@
                         </div>
                     </div>
                     <div class="text-right">
-                        <div class="font-mono font-bold text-3xl tracking-tighter metric-value" id="result-per-person">$9,872.73</div>
+                        <div class="font-mono font-bold text-3xl tracking-tighter metric-value" id="result-per-person">$0.00</div>
                     </div>
                 </div>
             </div>
@@ -333,9 +326,8 @@
     </div>
 
     <script>
-        // Tailwind script configuration
         function initTailwind() {
-            document.documentElement.style.setProperty('--accent', '#6366f1');
+            // Tailwind is already loaded via CDN
         }
 
         // State
@@ -351,10 +343,8 @@
             let currentValue = parseFloat(input.value) || 0;
             let newValue = currentValue + delta;
             
-            // Prevent negative values for most fields
             if (newValue < 0) newValue = 0;
             
-            // Special handling for price and commission (allow 2 decimals)
             if (inputId === 'price-per-number' || inputId === 'commission-per-batch' || inputId === 'batch-costs') {
                 input.value = newValue.toFixed(2);
             } else {
@@ -443,7 +433,6 @@
             });
         }
 
-        // Update purchase item
         function updatePurchase(id, field, value) {
             const item = additionalPurchases.find(p => p.id === id);
             if (!item) return;
@@ -456,7 +445,6 @@
             calculateAndUpdateResults();
         }
 
-        // Update expense item
         function updateExpense(id, field, value) {
             const item = additionalExpenses.find(e => e.id === id);
             if (!item) return;
@@ -469,7 +457,6 @@
             calculateAndUpdateResults();
         }
 
-        // Add new purchase
         function addPurchase() {
             additionalPurchases.push({
                 id: nextId++,
@@ -480,14 +467,12 @@
             calculateAndUpdateResults();
         }
 
-        // Remove purchase
         function removePurchase(id) {
             additionalPurchases = additionalPurchases.filter(p => p.id !== id);
             renderPurchases();
             calculateAndUpdateResults();
         }
 
-        // Add new expense
         function addExpense() {
             additionalExpenses.push({
                 id: nextId++,
@@ -498,7 +483,6 @@
             calculateAndUpdateResults();
         }
 
-        // Remove expense
         function removeExpense(id) {
             additionalExpenses = additionalExpenses.filter(e => e.id !== id);
             renderExpenses();
@@ -507,18 +491,15 @@
 
         // Main calculation function
         function calculateAndUpdateResults() {
-            // Read main inputs
             const totalNumbers = parseFloat(document.getElementById('total-numbers').value) || 0;
             const pricePerNumber = parseFloat(document.getElementById('price-per-number').value) || 0;
             const commissionPerBatch = parseFloat(document.getElementById('commission-per-batch').value) || 0;
             const numTransactions = parseFloat(document.getElementById('num-transactions').value) || 0;
             const batchCosts = parseFloat(document.getElementById('batch-costs').value) || 0;
 
-            // Calculate sums from dynamic lists
             const additionalNumbers = additionalPurchases.reduce((sum, p) => sum + (parseFloat(p.count) || 0), 0);
             const additionalExpensesTotal = additionalExpenses.reduce((sum, e) => sum + (parseFloat(e.amount) || 0), 0);
 
-            // Core calculations
             const cleanNumbers = Math.max(0, totalNumbers - additionalNumbers);
             const revenue = cleanNumbers * pricePerNumber;
             const commissionTotal = numTransactions * commissionPerBatch;
@@ -527,7 +508,7 @@
             const numPersons = 3;
             const profitPerPerson = totalProfit / numPersons;
 
-            // Update summary counters
+            // Update summaries
             document.getElementById('additional-numbers-total').innerHTML = 
                 `${additionalNumbers.toLocaleString('uk-UA')} номерів`;
             
@@ -535,14 +516,11 @@
             document.getElementById('additional-expenses-total').innerHTML = 
                 `$${additionalExpensesTotal.toFixed(2)} (${expensesCount} позицій)`;
 
-            // Update result values
+            // Update results
             document.getElementById('result-total-numbers').textContent = totalNumbers.toLocaleString('uk-UA');
-            
             document.getElementById('result-additional-purchases').textContent = 
                 additionalNumbers > 0 ? `-${additionalNumbers.toLocaleString('uk-UA')}` : '0';
-            
-            document.getElementById('result-purchases-count').textContent = 
-                `${additionalPurchases.length} позицій`;
+            document.getElementById('result-purchases-count').textContent = `${additionalPurchases.length} позицій`;
             
             document.getElementById('result-clean-numbers').textContent = cleanNumbers.toLocaleString('uk-UA');
             
@@ -553,60 +531,44 @@
             document.getElementById('result-batch-costs').textContent = 
                 batchCosts > 0 ? `-$${batchCosts.toFixed(2)}` : '$0.00';
             
-            document.getElementById('result-commission').textContent = 
-                `-${commissionTotal.toFixed(2)}`;
+            document.getElementById('result-commission').textContent = `-${commissionTotal.toFixed(2)}`;
             document.getElementById('result-commission-formula').textContent = 
                 `${numTransactions} × $${commissionPerBatch.toFixed(2)}`;
             
             document.getElementById('result-additional-expenses').textContent = 
                 additionalExpensesTotal > 0 ? `-$${additionalExpensesTotal.toFixed(2)}` : '$0.00';
-            document.getElementById('result-expenses-count').textContent = 
-                `${expensesCount} позицій`;
+            document.getElementById('result-expenses-count').textContent = `${expensesCount} позицій`;
             
-            // Total profit
-            document.getElementById('result-total-profit').textContent = 
-                `$${totalProfit.toFixed(2)}`;
+            document.getElementById('result-total-profit').textContent = `$${totalProfit.toFixed(2)}`;
             document.getElementById('result-profit-formula').textContent = 
                 `${cleanNumbers.toLocaleString('uk-UA')} − ${batchCosts.toFixed(2)} − ${commissionTotal.toFixed(2)} − ${additionalExpensesTotal.toFixed(2)}`;
             
-            // Per person
-            document.getElementById('result-per-person').textContent = 
-                `$${profitPerPerson.toFixed(2)}`;
+            document.getElementById('result-per-person').textContent = `$${profitPerPerson.toFixed(2)}`;
         }
 
-        // Initialize with example data from screenshot
-        function initializeWithExampleData() {
-            // Main inputs
-            document.getElementById('total-numbers').value = 42069;
+        // Clean initialization (no example data)
+        function initializeClean() {
+            // Main inputs - clean start
+            document.getElementById('total-numbers').value = 0;
             document.getElementById('price-per-number').value = '1.00';
             document.getElementById('commission-per-batch').value = '3.00';
-            document.getElementById('num-transactions').value = 11;
-            document.getElementById('batch-costs').value = '10798.80';
+            document.getElementById('num-transactions').value = 0;
+            document.getElementById('batch-costs').value = '0.00';
 
-            // Example additional purchases
-            additionalPurchases = [
-                { id: nextId++, count: 1014, description: 'Прозб по строку давності' },
-                { id: nextId++, count: 600, description: 'Підгон СZ' },
-                { id: nextId++, count: 5, description: 'Залишок' }
-            ];
-
-            // No example expenses
+            // Empty lists
+            additionalPurchases = [];
             additionalExpenses = [];
 
-            // Render lists
             renderPurchases();
             renderExpenses();
-
-            // Initial calculation
             calculateAndUpdateResults();
         }
 
-        // Main initialization
         function init() {
             initTailwind();
-            initializeWithExampleData();
+            initializeClean();
 
-            // Add input listeners for main fields (in case of direct typing)
+            // Attach listeners to main inputs
             const mainInputs = ['total-numbers', 'price-per-number', 'commission-per-batch', 'num-transactions', 'batch-costs'];
             mainInputs.forEach(id => {
                 const el = document.getElementById(id);
@@ -614,12 +576,8 @@
                     el.addEventListener('input', calculateAndUpdateResults);
                 }
             });
-
-            // Keyboard support for Enter on dynamic fields (optional enhancement)
-            console.log('%c[Calculator] Standalone income calculator initialized successfully', 'color:#64748b');
         }
 
-        // Boot application
         window.onload = init;
     </script>
 </body>
